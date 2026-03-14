@@ -1,0 +1,21 @@
+[package]
+name = "centelha-ingest"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+shared-models = { path = "../shared-models" }
+shared-db = { path = "../shared-db" }
+shared-ingest = { path = "../shared-ingest" }
+centelha-core = { path = "../centelha-core" }
+sqlx = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+rust_decimal = { workspace = true }
+csv = { workspace = true }
+reqwest = { workspace = true }
+tracing = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }

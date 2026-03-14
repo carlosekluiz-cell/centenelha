@@ -1,0 +1,54 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: timescale/timescaledb-ha:pg16
+    container_name: centelha-postgres
+    ports:
+      - "5434:5432"
+    environment:
+      POSTGRES_DB: centelha
+      POSTGRES_USER: centelha
+      POSTGRES_PASSWORD: centelha
+    volumes:
+      - centelha_pgdata:/home/postgres/pgdata/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U centelha"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    command: >
+      postgres
+        -c shared_preload_libraries='timescaledb'
+        -c timescaledb.telemetry_level=off
+
+  redis:
+    image: redis:7-alpine
+    container_name: centelha-redis
+    ports:
+      - "6381:6379"
+    volumes:
+      - centelha_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  minio:
+    image: minio/minio:latest
+    container_name: centelha-minio
+    ports:
+      - "9004:9000"
+      - "9005:9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    volumes:
+      - centelha_minio:/data
+    command: server /data --console-address ":9001"
+
+volumes:
+  centelha_pgdata:
+  centelha_redis:
+  centelha_minio:

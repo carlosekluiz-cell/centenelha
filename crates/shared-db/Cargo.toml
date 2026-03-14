@@ -1,0 +1,12 @@
+[package]
+name = "shared-db"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+shared-models = { path = "../shared-models" }
+sqlx = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+tracing = { workspace = true }
+anyhow = { workspace = true }

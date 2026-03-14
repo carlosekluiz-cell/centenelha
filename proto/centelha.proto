@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package centelha;
+
+service CentelhaService {
+  rpc ComputeDgIntelligence(ComputeRequest) returns (ComputeResponse);
+  rpc ComputeConcessionHealth(ComputeRequest) returns (ComputeResponse);
+  rpc CalculatePayback(PaybackRequest) returns (PaybackResponse);
+  rpc CalculateMigrationSavings(MigrationRequest) returns (MigrationResponse);
+  rpc RunIngestion(IngestionRequest) returns (ComputeResponse);
+}
+
+message ComputeRequest {
+  string target_date = 1;
+}
+
+message ComputeResponse {
+  int64 rows_affected = 1;
+  string message = 2;
+}
+
+message PaybackRequest {
+  int32 municipality_id = 1;
+  double system_size_kwp = 2;
+  string consumer_class = 3;
+}
+
+message PaybackResponse {
+  double simple_payback_years = 1;
+  double irr = 2;
+  double monthly_savings_brl = 3;
+  double lcoe = 4;
+  double total_25yr_savings = 5;
+}
+
+message MigrationRequest {
+  double demand_kw = 1;
+  double consumption_kwh = 2;
+  int32 concession_id = 3;
+  string voltage_level = 4;
+}
+
+message MigrationResponse {
+  double current_cost_brl = 1;
+  double free_market_cost_brl = 2;
+  double annual_savings_brl = 3;
+  double savings_pct = 4;
+  int32 migration_payback_months = 5;
+}
+
+message IngestionRequest {
+  repeated string sources = 1;
+}
